@@ -1,0 +1,4 @@
+# Keeps the assets/images/ folder in the project structure.
+# The visualizer draws every graphic with CSS and inline SVG, so no
+# raster images are required at runtime. Place any optional screenshots
+# or icons you add for your report in this folder.

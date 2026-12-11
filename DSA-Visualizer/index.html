@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DSA Visualizer - Interactive visualizations for sorting, searching algorithms and data structures. B.Tech Industrial Training Project by Nitesh Yadav." />
+  <title>DSA Visualizer | Data Structures &amp; Algorithms Visualization System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1226'/%3E%3Cpath d='M14 44V20h8l10 14 10-14h8v24h-7V31l-9 13h-4l-9-13v13z' fill='%234f7dff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= APP SHELL ================= -->
+  <div class="app">
+    <!-- ============ SIDEBAR NAVIGATION ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V9M9 19V5M14 19v-7M19 19v-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>DSA Visualizer</strong>
+          <span>Learn • Visualize • Master</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="nav-group-title">Overview</p>
+        <a class="nav-link" href="#dashboard" data-view="dashboard">
+          <span class="nav-icon">&#9635;</span><span class="nav-label">Dashboard</span>
+        </a>
+
+        <p class="nav-group-title">Modules</p>
+        <a class="nav-link" href="#sorting" data-view="sorting">
+          <span class="nav-icon">&#8645;</span><span class="nav-label">Sorting Algorithms</span>
+        </a>
+        <a class="nav-link" href="#searching" data-view="searching">
+          <span class="nav-icon">&#8981;</span><span class="nav-label">Searching Algorithms</span>
+        </a>
+        <a class="nav-link" href="#structures" data-view="structures">
+          <span class="nav-icon">&#9707;</span><span class="nav-label">Data Structures</span>
+        </a>
+        <a class="nav-link" href="#complexity" data-view="complexity">
+          <span class="nav-icon">&#8721;</span><span class="nav-label">Algorithm Complexity</span>
+        </a>
+
+        <p class="nav-group-title">Practice</p>
+        <a class="nav-link" href="#learn" data-view="learn">
+          <span class="nav-icon">&#9998;</span><span class="nav-label">Learn &amp; Practice</span>
+        </a>
+        <a class="nav-link" href="#quiz" data-view="quiz">
+          <span class="nav-icon">&#10004;</span><span class="nav-label">Quiz Center</span>
+        </a>
+
+        <p class="nav-group-title">Project</p>
+        <a class="nav-link" href="#about" data-view="about">
+          <span class="nav-icon">&#9432;</span><span class="nav-label">About Project</span>
+        </a>
+        <a class="nav-link" href="#contact" data-view="contact">
+          <span class="nav-icon">&#9993;</span><span class="nav-label">Contact</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-head">
+            <span>Learning Progress</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <small id="progressHint">Visit every module to reach 100%.</small>
+        </div>
+        <small class="sidebar-credit">Industrial Training Project &middot; 2025-26</small>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============ MAIN COLUMN ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Welcome to your Data Structures &amp; Algorithms learning workspace.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-soft" id="topClock">--:--</span>
+          <button class="btn btn-ghost btn-sm" id="themeToggle" aria-label="Toggle light and dark theme">
+            <span id="themeIcon">&#9788;</span><span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section class="view" id="view-dashboard">
+          <div class="hero card">
+            <div class="hero-copy">
+              <span class="badge">Interactive Learning Platform</span>
+              <h2>Understand Data Structures &amp; Algorithms <span class="gradient-text">visually</span></h2>
+              <p>
+                DSA Visualizer turns abstract algorithms into step-by-step animations. Generate arrays,
+                watch comparisons and swaps happen in real time, explore stacks, queues, linked lists and
+                binary trees, then test yourself with practice quizzes.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="sorting">Start with Sorting</button>
+                <button class="btn btn-outline" data-goto="structures">Explore Data Structures</button>
+              </div>
+              <ul class="hero-points">
+                <li>6 sorting algorithms with live animation</li>
+                <li>Linear &amp; Binary search with step logs</li>
+                <li>Stack, Queue, Linked List &amp; Binary Tree</li>
+                <li>Complexity analysis + quizzes</li>
+              </ul>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-bars">
+                <span style="--h:38%"></span><span style="--h:64%"></span><span style="--h:26%"></span>
+                <span style="--h:82%"></span><span style="--h:52%"></span><span style="--h:94%"></span>
+                <span style="--h:44%"></span><span style="--h:70%"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card card">
+              <span class="stat-icon blue">&#8645;</span>
+              <div><strong id="statAlgorithms">6</strong><span>Sorting Algorithms</span></div>
+            </article>
+            <article class="stat-card card">
+              <span class="stat-icon purple">&#8981;</span>
+              <div><strong>2</strong><span>Searching Algorithms</span></div>
+            </article>
+            <article class="stat-card card">
+              <span class="stat-icon cyan">&#9707;</span>
+              <div><strong>4</strong><span>Data Structures</span></div>
+            </article>
+            <article class="stat-card card">
+              <span class="stat-icon green">&#10004;</span>
+              <div><strong id="statQuizScore">0</strong><span>Best Quiz Score (%)</span></div>
+            </article>
+          </div>
+
+          <div class="card pad" id="progressDashboard">
+            <div class="quiz-head">
+              <h3>Your Learning Progress</h3>
+              <button class="btn btn-danger btn-sm" id="progressResetBtn">Reset Progress</button>
+            </div>
+            <p class="hint">Tracked automatically in your browser with Local Storage &mdash; modules opened,
+              quiz attempts and best scores are saved between visits.</p>
+            <div class="metric-grid">
+              <div class="metric"><span id="progModulesVisited">0/8</span><label>Modules Visited</label></div>
+              <div class="metric"><span id="progQuizzesDone">0/8</span><label>Quizzes Attempted</label></div>
+              <div class="metric"><span id="progBestScore">0%</span><label>Best Quiz Score</label></div>
+              <div class="metric"><span id="progAvgScore">0%</span><label>Average Best Score</label></div>
+            </div>
+            <div class="progress-track big"><div class="progress-fill" id="progressDashFill"></div></div>
+            <small class="hint" id="progressDashHint">Visit every module to reach 100%.</small>
+            <div class="two-col progress-cols">
+              <div>
+                <h4 class="mini-heading">Module checklist</h4>
+                <ul class="checklist" id="progModuleList"></ul>
+              </div>
+              <div>
+                <h4 class="mini-heading">Quiz performance</h4>
+                <div class="table-wrap">
+                  <table class="data-table" id="progQuizTable">
+                    <thead><tr><th>Quiz</th><th>Attempts</th><th>Best</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-heading">Quick Navigation</h3>
+          <div class="nav-card-grid">
+            <button class="nav-card card" data-goto="sorting">
+              <span class="nav-card-icon blue">&#8645;</span>
+              <h4>Sorting Algorithms</h4>
+              <p>Bubble, Selection, Insertion, Merge, Quick and Heap sort with animated bars.</p>
+              <span class="nav-card-cta">Open module &rarr;</span>
+            </button>
+            <button class="nav-card card" data-goto="searching">
+              <span class="nav-card-icon purple">&#8981;</span>
+              <h4>Searching Algorithms</h4>
+              <p>Linear and Binary search with highlighted probes and step-by-step logs.</p>
+              <span class="nav-card-cta">Open module &rarr;</span>
+            </button>
+            <button class="nav-card card" data-goto="structures">
+              <span class="nav-card-icon cyan">&#9707;</span>
+              <h4>Data Structures</h4>
+              <p>Stack (LIFO), Queue (FIFO), Linked List nodes and Binary Tree traversals.</p>
+              <span class="nav-card-cta">Open module &rarr;</span>
+            </button>
+            <button class="nav-card card" data-goto="complexity">
+              <span class="nav-card-icon green">&#8721;</span>
+              <h4>Algorithm Complexity</h4>
+              <p>Big O notation, growth-rate charts and a full comparison table.</p>
+              <span class="nav-card-cta">Open module &rarr;</span>
+            </button>
+          </div>
+
+          <div class="two-col">
+            <div class="card pad">
+              <h3>How to use this platform</h3>
+              <ol class="steps-list">
+                <li><strong>Pick a module</strong> from the sidebar navigation.</li>
+                <li><strong>Provide input</strong> — type your own values or generate a random dataset.</li>
+                <li><strong>Run the visualizer</strong> and use Play, Pause, Next Step and Reset controls.</li>
+                <li><strong>Read the explanation panel</strong> with pseudocode, sample I/O and complexity.</li>
+                <li><strong>Attempt the quiz</strong> and track your best score from the dashboard.</li>
+              </ol>
+            </div>
+            <div class="card pad">
+              <h3>Topics covered</h3>
+              <div class="chip-wrap">
+                <span class="chip">Bubble Sort</span><span class="chip">Selection Sort</span>
+                <span class="chip">Insertion Sort</span><span class="chip">Merge Sort</span>
+                <span class="chip">Quick Sort</span><span class="chip">Heap Sort</span>
+                <span class="chip">Linear Search</span><span class="chip">Binary Search</span>
+                <span class="chip">Stack</span><span class="chip">Queue</span>
+                <span class="chip">Linked List</span><span class="chip">Binary Tree</span>
+                <span class="chip">Big O Notation</span><span class="chip">Space Complexity</span>
+              </div>
+              <div class="callout">
+                <strong>Tip:</strong> All data is stored locally in your browser (theme, progress,
+                quiz scores and contact messages) using Local Storage — no server or paid API is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Dashboard Practice Quiz</h3>
+              <span class="badge badge-soft">Test your basics</span>
+            </div>
+            <div class="quiz-mount" data-quiz="dashboard"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SORTING ==================== -->
+        <section class="view" id="view-sorting">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Sorting Algorithms Visualizer</h2>
+              <p class="module-desc">
+                Elements are displayed as vertical bars. Compared elements are highlighted in amber,
+                swaps in red/pink, pivots in purple and the final sorted array in green.
+              </p>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip chip-info">Best: <b id="sortBestCase">O(n)</b></span>
+              <span class="chip chip-warn">Worst: <b id="sortWorstCase">O(n&sup2;)</b></span>
+              <span class="chip chip-ok">Space: <b id="sortSpaceComplexity">O(1)</b></span>
+              <span class="chip">Stable: <b id="sortStability">Yes</b></span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="card pad">
+            <div class="control-grid">
+              <label class="field">
+                <span>Algorithm</span>
+                <select id="sortAlgo">
+                  <option value="bubble">Bubble Sort</option>
+                  <option value="selection">Selection Sort</option>
+                  <option value="insertion">Insertion Sort</option>
+                  <option value="merge">Merge Sort</option>
+                  <option value="quick">Quick Sort</option>
+                  <option value="heap">Heap Sort</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Array size <b id="sortSizeValue">20</b></span>
+                <input type="range" id="sortSize" min="5" max="60" step="1" value="20" />
+              </label>
+              <label class="field">
+                <span>Animation speed <b id="sortSpeedValue">Normal</b></span>
+                <input type="range" id="sortSpeed" min="1" max="10" step="1" value="5" />
+              </label>
+              <label class="field field-wide">
+                <span>Custom array (comma separated, values 1-999)</span>
+                <div class="input-row">
+                  <input type="text" id="sortCustomInput" placeholder="e.g. 45, 12, 78, 3, 56, 90" autocomplete="off" />
+                  <button class="btn btn-outline btn-sm" id="sortApplyCustomBtn">Use Array</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="sortStartBtn">&#9654; Start Sorting</button>
+              <button class="btn btn-warn" id="sortPauseBtn">&#10073;&#10073; Pause</button>
+              <button class="btn btn-ok" id="sortResumeBtn">&#9654; Resume</button>
+              <button class="btn btn-outline" id="sortPrevBtn">&#8676; Prev Step</button>
+              <button class="btn btn-outline" id="sortStepBtn">&#8677; Next Step</button>
+              <button class="btn btn-outline" id="sortRandomBtn">&#8635; Generate Random Array</button>
+              <button class="btn btn-danger" id="sortResetBtn">&#10005; Reset</button>
+            </div>
+            <p class="hint" id="sortStatus">Status: ready. Generate or enter an array, then press Start Sorting.</p>
+          </div>
+
+          <!-- Visualization + stats -->
+          <div class="two-col wide-left">
+            <div class="card pad">
+              <div class="panel-head">
+                <h3>Array Visualization</h3>
+                <div class="legend">
+                  <span><i class="dot dot-default"></i>Idle</span>
+                  <span><i class="dot dot-compare"></i>Comparing</span>
+                  <span><i class="dot dot-swap"></i>Swapping</span>
+                  <span><i class="dot dot-pivot"></i>Pivot</span>
+                  <span><i class="dot dot-sorted"></i>Sorted</span>
+                </div>
+              </div>
+              <div class="bars-wrap"><div class="bars" id="sortBars"></div></div>
+              <p class="step-text" id="sortStepText">Steps will appear here once sorting begins.</p>
+            </div>
+
+            <div class="card pad">
+              <h3>Live Metrics</h3>
+              <div class="metric-grid">
+                <div class="metric"><span id="sortComparisonCount">0</span><label>Comparisons</label></div>
+                <div class="metric"><span id="sortSwapCount">0</span><label>Swaps / Writes</label></div>
+                <div class="metric"><span id="sortStepCount">0</span><label>Steps</label></div>
+                <div class="metric"><span id="sortElapsed">0.00s</span><label>Elapsed Time</label></div>
+              </div>
+              <div class="callout callout-sm">
+                <strong>Complexity:</strong> <span id="sortComplexity">Time — O(n&sup2;), Space — O(1)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning panel -->
+          <div class="two-col">
+            <div class="card pad">
+              <h3>How it works</h3>
+              <p class="algo-description" id="sortDescription"></p>
+              <h4 class="mini-heading">Sample input &rarr; output</h4>
+              <p class="sample-io" id="sortSampleIo"></p>
+            </div>
+            <div class="card pad">
+              <h3>Pseudocode</h3>
+              <pre class="pseudocode" id="sortPseudocode"></pre>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Sorting Practice Quiz</h3>
+              <span class="badge badge-soft">Multiple choice</span>
+            </div>
+            <div class="quiz-mount" data-quiz="sorting"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SEARCHING ==================== -->
+        <section class="view" id="view-searching">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Searching Algorithms Visualizer</h2>
+              <p class="module-desc">
+                Watch how Linear Search scans every element while Binary Search repeatedly halves the
+                search space. Each probe is highlighted and logged step by step.
+              </p>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip chip-info" id="searchComplexity">Time: O(n)</span>
+              <span class="chip chip-ok" id="searchSpaceComplexity">Space: O(1)</span>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="control-grid">
+              <label class="field">
+                <span>Algorithm</span>
+                <select id="searchAlgo">
+                  <option value="linear">Linear Search</option>
+                  <option value="binary">Binary Search</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Target value</span>
+                <input type="number" id="searchTarget" placeholder="e.g. 42" min="-9999" max="9999" />
+              </label>
+              <label class="field">
+                <span>Animation speed <b id="searchSpeedValue">Normal</b></span>
+                <input type="range" id="searchSpeed" min="1" max="10" step="1" value="5" />
+              </label>
+              <label class="field field-wide">
+                <span>Array (comma separated). Binary search sorts it automatically.</span>
+                <div class="input-row">
+                  <input type="text" id="searchArrayInput" placeholder="e.g. 5, 12, 23, 34, 47, 58, 69" autocomplete="off" />
+                  <button class="btn btn-outline btn-sm" id="searchApplyBtn">Use Array</button>
+                  <button class="btn btn-outline btn-sm" id="searchRandomBtn">Random</button>
+                </div>
+              </label>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary" id="searchStartBtn">&#8981; Start Search</button>
+              <button class="btn btn-outline" id="searchPrevBtn">&#8676; Prev Step</button>
+              <button class="btn btn-outline" id="searchStepBtn">&#8677; Next Step</button>
+              <button class="btn btn-warn" id="searchPauseBtn">&#10073;&#10073; Pause</button>
+              <button class="btn btn-danger" id="searchResetBtn">&#10005; Reset</button>
+            </div>
+            <p class="hint" id="searchStatus">Status: ready. Enter an array and a target value.</p>
+          </div>
+
+          <div class="two-col wide-left">
+            <div class="card pad">
+              <div class="panel-head">
+                <h3>Array Visualization</h3>
+                <div class="legend">
+                  <span><i class="dot dot-default"></i>Unchecked</span>
+                  <span><i class="dot dot-compare"></i>Current probe</span>
+                  <span><i class="dot dot-pivot"></i>Search space</span>
+                  <span><i class="dot dot-sorted"></i>Found</span>
+                </div>
+              </div>
+              <div class="search-boxes" id="searchBoxes"></div>
+              <p class="step-text" id="searchStepText">Search steps will be described here.</p>
+            </div>
+            <div class="card pad">
+              <h3>Result</h3>
+              <div class="metric-grid">
+                <div class="metric"><span id="searchComparisonCount">0</span><label>Comparisons</label></div>
+                <div class="metric"><span id="searchIndex">&ndash;</span><label>Index Found</label></div>
+                <div class="metric"><span id="searchElapsed">0.00s</span><label>Time Taken</label></div>
+              </div>
+              <div class="callout callout-sm" id="searchResult">Result: not started.</div>
+              <h4 class="mini-heading">Step log</h4>
+              <ol class="step-log" id="searchSteps"></ol>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card pad">
+              <h3>How it works</h3>
+              <p class="algo-description" id="searchDescription"></p>
+              <h4 class="mini-heading">Sample input &rarr; output</h4>
+              <p class="sample-io" id="searchSampleIo"></p>
+            </div>
+            <div class="card pad">
+              <h3>Pseudocode</h3>
+              <pre class="pseudocode" id="searchPseudocode"></pre>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Searching Practice Quiz</h3>
+              <span class="badge badge-soft">Multiple choice</span>
+            </div>
+            <div class="quiz-mount" data-quiz="searching"></div>
+          </div>
+        </section>
+
+        <!-- ==================== DATA STRUCTURES ==================== -->
+        <section class="view" id="view-structures">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Data Structures Playground</h2>
+              <p class="module-desc">
+                Perform real operations on Stack, Queue, Linked List and Binary Tree. Every operation is
+                animated and each data structure shows its own pseudocode and description.
+              </p>
+            </div>
+            <div class="ds-tabs" id="dsTabs">
+              <button class="ds-tab is-active" data-ds-target="panel-stack">Stack</button>
+              <button class="ds-tab" data-ds-target="panel-queue">Queue</button>
+              <button class="ds-tab" data-ds-target="panel-linkedlist">Linked List</button>
+              <button class="ds-tab" data-ds-target="panel-tree">Binary Tree</button>
+            </div>
+          </div>
+
+          <!-- ---------- STACK ---------- -->
+          <div class="ds-panel" id="panel-stack">
+            <div class="two-col wide-left">
+              <div class="card pad">
+                <div class="panel-head">
+                  <h3>Stack Visualization</h3>
+                  <span class="badge badge-soft">LIFO &mdash; Last In, First Out</span>
+                </div>
+                <div class="stack-stage">
+                  <div class="stack-viz" id="stackViz"><p class="empty-note">Stack is empty. Push a value to begin.</p></div>
+                </div>
+                <p class="step-text" id="stackStatus">Status: ready.</p>
+              </div>
+              <div class="card pad">
+                <h3>Operations</h3>
+                <label class="field">
+                  <span>Value (integer)</span>
+                  <input type="number" id="stackValue" placeholder="e.g. 25" />
+                </label>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="stackPushBtn">Push</button>
+                  <button class="btn btn-warn" id="stackPopBtn">Pop</button>
+                  <button class="btn btn-outline" id="stackPeekBtn">Peek</button>
+                  <button class="btn btn-danger" id="stackClearBtn">Clear Stack</button>
+                </div>
+                <div class="metric-grid compact">
+                  <div class="metric"><span id="stackSize">0</span><label>Size</label></div>
+                  <div class="metric"><span id="stackTop">&ndash;</span><label>Top Element</label></div>
+                </div>
+                <div class="callout callout-sm" id="stackPeekOut">Peek result: &ndash;</div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="card pad">
+                <h3>Description</h3>
+                <p class="algo-description" id="stackDescription"></p>
+              </div>
+              <div class="card pad">
+                <h3>Pseudocode</h3>
+                <pre class="pseudocode" id="stackPseudocode"></pre>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="quiz-head"><h3>Stack Quiz</h3><span class="badge badge-soft">Multiple choice</span></div>
+              <div class="quiz-mount" data-quiz="stack"></div>
+            </div>
+          </div>
+
+          <!-- ---------- QUEUE ---------- -->
+          <div class="ds-panel is-hidden" id="panel-queue">
+            <div class="two-col wide-left">
+              <div class="card pad">
+                <div class="panel-head">
+                  <h3>Queue Visualization</h3>
+                  <span class="badge badge-soft">FIFO &mdash; First In, First Out</span>
+                </div>
+                <div class="queue-stage">
+                  <div class="queue-viz" id="queueViz"><p class="empty-note">Queue is empty. Enqueue a value to begin.</p></div>
+                </div>
+                <p class="step-text" id="queueStatus">Status: ready.</p>
+              </div>
+              <div class="card pad">
+                <h3>Operations</h3>
+                <label class="field">
+                  <span>Value (integer)</span>
+                  <input type="number" id="queueValue" placeholder="e.g. 14" />
+                </label>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="queueEnqueueBtn">Enqueue</button>
+                  <button class="btn btn-warn" id="queueDequeueBtn">Dequeue</button>
+                  <button class="btn btn-outline" id="queueFrontBtn">Front</button>
+                  <button class="btn btn-outline" id="queueRearBtn">Rear</button>
+                  <button class="btn btn-danger" id="queueClearBtn">Clear Queue</button>
+                </div>
+                <div class="metric-grid compact">
+                  <div class="metric"><span id="queueSize">0</span><label>Size</label></div>
+                  <div class="metric"><span id="queueFrontValue">&ndash;</span><label>Front</label></div>
+                  <div class="metric"><span id="queueRearValue">&ndash;</span><label>Rear</label></div>
+                </div>
+                <div class="callout callout-sm" id="queueQueryOut">Front/Rear result: &ndash;</div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="card pad">
+                <h3>Description</h3>
+                <p class="algo-description" id="queueDescription"></p>
+              </div>
+              <div class="card pad">
+                <h3>Pseudocode</h3>
+                <pre class="pseudocode" id="queuePseudocode"></pre>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="quiz-head"><h3>Queue Quiz</h3><span class="badge badge-soft">Multiple choice</span></div>
+              <div class="quiz-mount" data-quiz="queue"></div>
+            </div>
+          </div>
+
+          <!-- ---------- LINKED LIST ---------- -->
+          <div class="ds-panel is-hidden" id="panel-linkedlist">
+            <div class="two-col wide-left">
+              <div class="card pad">
+                <div class="panel-head">
+                  <h3>Linked List Visualization</h3>
+                  <span class="badge badge-soft">Nodes &amp; pointers</span>
+                </div>
+                <div class="svg-stage">
+                  <svg class="ds-svg" id="llViz" viewBox="0 0 900 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linked list visualization"></svg>
+                </div>
+                <p class="step-text" id="llStatus">Status: ready.</p>
+              </div>
+              <div class="card pad">
+                <h3>Operations</h3>
+                <label class="field">
+                  <span>Value (integer)</span>
+                  <input type="number" id="llValue" placeholder="e.g. 7" />
+                </label>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="llInsertHeadBtn">Insert at Beginning</button>
+                  <button class="btn btn-primary" id="llInsertTailBtn">Insert at End</button>
+                  <button class="btn btn-warn" id="llDeleteBtn">Delete Node</button>
+                  <button class="btn btn-outline" id="llSearchBtn">Search Node</button>
+                  <button class="btn btn-danger" id="llClearBtn">Clear List</button>
+                </div>
+                <div class="metric-grid compact">
+                  <div class="metric"><span id="llSize">0</span><label>Node Count</label></div>
+                </div>
+                <div class="callout callout-sm" id="llQueryOut">Search result: &ndash;</div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="card pad">
+                <h3>Description</h3>
+                <p class="algo-description" id="llDescription"></p>
+              </div>
+              <div class="card pad">
+                <h3>Pseudocode</h3>
+                <pre class="pseudocode" id="llPseudocode"></pre>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="quiz-head"><h3>Linked List Quiz</h3><span class="badge badge-soft">Multiple choice</span></div>
+              <div class="quiz-mount" data-quiz="linkedlist"></div>
+            </div>
+          </div>
+
+          <!-- ---------- BINARY TREE ---------- -->
+          <div class="ds-panel is-hidden" id="panel-tree">
+            <div class="two-col wide-left">
+              <div class="card pad">
+                <div class="panel-head">
+                  <h3>Binary Search Tree Visualization</h3>
+                  <span class="badge badge-soft">Left &lt; Root &lt; Right</span>
+                </div>
+                <div class="svg-stage">
+                  <svg class="ds-svg tall" id="treeViz" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Binary tree visualization"></svg>
+                </div>
+                <p class="step-text" id="treeStatus">Status: ready.</p>
+              </div>
+              <div class="card pad">
+                <h3>Operations</h3>
+                <label class="field">
+                  <span>Value (integer)</span>
+                  <input type="number" id="treeValue" placeholder="e.g. 50" />
+                </label>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="treeInsertBtn">Insert Node</button>
+                  <button class="btn btn-outline" id="treeSearchBtn">Search Node</button>
+                </div>
+                <div class="action-row">
+                  <button class="btn btn-outline btn-sm" id="treeInorderBtn">Inorder</button>
+                  <button class="btn btn-outline btn-sm" id="treePreorderBtn">Preorder</button>
+                  <button class="btn btn-outline btn-sm" id="treePostorderBtn">Postorder</button>
+                  <button class="btn btn-danger btn-sm" id="treeClearBtn">Clear Tree</button>
+                </div>
+                <div class="metric-grid compact">
+                  <div class="metric"><span id="treeSize">0</span><label>Node Count</label></div>
+                  <div class="metric"><span id="treeHeight">0</span><label>Height</label></div>
+                </div>
+                <div class="callout callout-sm">
+                  <strong>Traversal output:</strong> <span id="treeTraversalOutput">&ndash;</span>
+                </div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="card pad">
+                <h3>Description</h3>
+                <p class="algo-description" id="treeDescription"></p>
+              </div>
+              <div class="card pad">
+                <h3>Pseudocode</h3>
+                <pre class="pseudocode" id="treePseudocode"></pre>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="quiz-head"><h3>Binary Tree Quiz</h3><span class="badge badge-soft">Multiple choice</span></div>
+              <div class="quiz-mount" data-quiz="tree"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== COMPLEXITY ==================== -->
+        <section class="view" id="view-complexity">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Algorithm Complexity &amp; Big O Notation</h2>
+              <p class="module-desc">
+                Complexity tells us how an algorithm's running time or memory usage grows as the input
+                size <em>n</em> increases. Big O notation describes the upper bound of that growth.
+              </p>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip chip-ok">Time Complexity</span>
+              <span class="chip chip-info">Space Complexity</span>
+              <span class="chip chip-warn">Big O Notation</span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card pad">
+              <h3>Time Complexity</h3>
+              <p class="algo-description">
+                Time complexity measures how the number of basic operations performed by an algorithm
+                grows with the input size <em>n</em>. It is independent of hardware speed, so it lets us
+                compare algorithms fairly. We usually report three cases:
+              </p>
+              <ul class="bullet-list">
+                <li><strong>Best case</strong> &mdash; the most favourable input (e.g. already sorted array).</li>
+                <li><strong>Average case</strong> &mdash; the typical, expected input.</li>
+                <li><strong>Worst case</strong> &mdash; the most unfavourable input; the safest guarantee.</li>
+              </ul>
+            </div>
+            <div class="card pad">
+              <h3>Space Complexity</h3>
+              <p class="algo-description">
+                Space complexity measures the extra memory an algorithm needs beyond the input itself.
+                An in-place algorithm such as Bubble Sort uses <b>O(1)</b> auxiliary space, while Merge
+                Sort needs <b>O(n)</b> extra space for temporary arrays.
+              </p>
+              <div class="callout">
+                <strong>Remember:</strong> faster algorithms often trade memory for speed. Choose based on
+                the constraints of your problem.
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <h3>Big O growth comparison (operation count estimate for n = 1,000)</h3>
+            <div class="chart" id="complexityChart"></div>
+            <p class="hint" id="complexityChartNote">Hover or focus a bar to see the estimated operations.</p>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Interactive Complexity Analyzer</h3>
+              <span class="badge badge-soft">Pick an algorithm and an input size</span>
+            </div>
+            <p class="algo-description">
+              Choose any supported algorithm or data-structure operation and an input size <em>n</em>.
+              The analyzer shows its best, average and worst case time complexity, its space complexity,
+              and an estimate of the number of operations performed for that <em>n</em>.
+            </p>
+            <div class="control-grid">
+              <label class="field">
+                <span>Algorithm / operation</span>
+                <select id="analyzerAlgo"></select>
+              </label>
+              <label class="field">
+                <span>Input size <b id="analyzerSizeValue">1,000</b></span>
+                <input type="range" id="analyzerSize" min="1" max="6" step="1" value="3" />
+              </label>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span id="analyzerBest">&ndash;</span><label>Best Case</label></div>
+              <div class="metric"><span id="analyzerAvg">&ndash;</span><label>Average Case</label></div>
+              <div class="metric"><span id="analyzerWorst">&ndash;</span><label>Worst Case</label></div>
+              <div class="metric"><span id="analyzerSpace">&ndash;</span><label>Space Complexity</label></div>
+            </div>
+            <div class="callout callout-sm" id="analyzerEstimate">Estimated worst-case operations: &ndash;</div>
+            <div class="chart" id="analyzerChart"></div>
+            <p class="hint">Each bar compares a growth class (O(1) … O(n&sup2;)) at the selected input size.</p>
+          </div>
+
+          <h3 class="section-heading">The five classes you must know</h3>
+          <div class="bigo-grid">
+            <article class="card pad bigo-card">
+              <span class="badge badge-ok">O(1)</span>
+              <h4>Constant Time</h4>
+              <p>Work does not depend on input size. Example: reading <code>arr[0]</code>, stack push/pop, hash table lookup.</p>
+            </article>
+            <article class="card pad bigo-card">
+              <span class="badge badge-info">O(log n)</span>
+              <h4>Logarithmic Time</h4>
+              <p>The problem size is halved each step. Example: Binary Search on 1,000 items needs at most 10 comparisons.</p>
+            </article>
+            <article class="card pad bigo-card">
+              <span class="badge badge-info">O(n)</span>
+              <h4>Linear Time</h4>
+              <p>One pass over the data. Example: Linear Search, finding the maximum element.</p>
+            </article>
+            <article class="card pad bigo-card">
+              <span class="badge badge-warn">O(n log n)</span>
+              <h4>Linearithmic Time</h4>
+              <p>Divide, conquer and merge. Example: Merge Sort, Quick Sort (average), Heap Sort.</p>
+            </article>
+            <article class="card pad bigo-card">
+              <span class="badge badge-danger">O(n&sup2;)</span>
+              <h4>Quadratic Time</h4>
+              <p>Nested loops over the input. Example: Bubble, Selection and Insertion Sort worst cases.</p>
+            </article>
+          </div>
+
+          <div class="card pad">
+            <h3>Complete comparison table</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th><th>In-place</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Selection Sort</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td><td>No</td></tr>
+                  <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n&sup2;)</td><td>O(log n)</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>&ndash;</td><td>Yes</td></tr>
+                  <tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td><td>&ndash;</td><td>Yes</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4 class="mini-heading">Data structure operations</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Principle</th></tr></thead>
+                <tbody>
+                  <tr><td>Stack</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>LIFO</td></tr>
+                  <tr><td>Queue</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>FIFO</td></tr>
+                  <tr><td>Singly Linked List</td><td>O(n)</td><td>O(n)</td><td>O(1)*</td><td>O(1)*</td><td>Sequential</td></tr>
+                  <tr><td>Binary Search Tree (avg)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>Hierarchical</td></tr>
+                  <tr><td>Binary Search Tree (worst)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>Skewed tree</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint">* At a known position such as the head of the list.</p>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head"><h3>Complexity Practice Quiz</h3><span class="badge badge-soft">Multiple choice</span></div>
+            <div class="quiz-mount" data-quiz="complexity"></div>
+          </div>
+        </section>
+
+        <!-- ==================== QUIZ CENTER ==================== -->
+        <section class="view" id="view-quiz">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Quiz Center</h2>
+              <p class="module-desc">
+                A comprehensive 20-question exam drawn at random from every module. Answer the questions,
+                press Submit Exam and instantly see your score, the correct answers and a short explanation
+                for each question. Press New Exam for a fresh random set and try to beat your best score.
+              </p>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip chip-info">20 questions</span>
+              <span class="chip chip-ok">Score calculation</span>
+              <span class="chip chip-warn">Explanations</span>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Practice Exam</h3>
+              <button class="btn btn-primary btn-sm" id="examNewBtn">&#8635; New Exam</button>
+            </div>
+            <div class="metric-grid compact">
+              <div class="metric"><span id="examBest">0%</span><label>Best Exam Score</label></div>
+              <div class="metric"><span id="examAttempts">0</span><label>Exams Taken</label></div>
+              <div class="metric"><span id="examPoolSize">0</span><label>Question Bank Size</label></div>
+            </div>
+            <div id="examMount"></div>
+          </div>
+
+          <div class="card pad">
+            <h3>How the exam works</h3>
+            <ul class="bullet-list">
+              <li>Every question is pulled from the same bank used by the per-module quizzes, so no content is duplicated.</li>
+              <li>The 20 questions and their order are shuffled on every exam, so no two attempts are identical.</li>
+              <li>Unanswered questions are marked as wrong and the correct option is always highlighted.</li>
+              <li>Your best exam score and number of attempts are saved in Local Storage and also shown on the dashboard.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== LEARN & PRACTICE ==================== -->
+        <section class="view" id="view-learn">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Learn &amp; Practice Questions</h2>
+              <p class="module-desc">
+                140 original, technically-verified questions across seven topics &mdash; Sorting, Searching,
+                Stack, Queue, Linked List, Binary Tree and Time &amp; Space Complexity. Every topic contains
+                10 MCQs, 5 True/False and 5 Short Answer questions. Study them in Learning Mode or test
+                yourself in Practice Mode with instant feedback and a final score.
+              </p>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip chip-info">140 questions</span>
+              <span class="chip chip-ok">7 topics</span>
+              <span class="chip chip-warn">Instant explanations</span>
+            </div>
+          </div>
+
+          <!-- Learning Dashboard -->
+          <div class="card pad">
+            <div class="quiz-head">
+              <h3>Learning Dashboard</h3>
+              <button class="btn btn-danger btn-sm" id="learnResetBtn">Reset Progress</button>
+            </div>
+            <div class="metric-grid compact">
+              <div class="metric"><span id="learnStatTopics">0/7</span><label>Topics Practised</label></div>
+              <div class="metric"><span id="learnStatQuestions">0</span><label>Total Questions</label></div>
+              <div class="metric"><span id="learnStatBest">0%</span><label>Best Score</label></div>
+              <div class="metric"><span id="learnStatAvg">0%</span><label>Average Best Score</label></div>
+            </div>
+            <p class="mini-heading">Choose a topic</p>
+            <div class="topic-grid" id="learnTopicGrid"></div>
+          </div>
+
+          <!-- Study / Practice studio -->
+          <div class="card pad" id="learnStudio">
+            <div class="quiz-head">
+              <div>
+                <h3 id="learnStudioTitle">Sorting Algorithms</h3>
+                <p class="hint" id="learnProgressHint">Answer every question, then press See Results.</p>
+              </div>
+              <span class="badge badge-info" id="learnStudioBadge">Practice Mode</span>
+            </div>
+
+            <div class="learn-progress">
+              <div class="progress-head">
+                <span id="learnProgressTitle">Answer progress</span>
+                <strong id="learnProgressCount">0 / 0</strong>
+              </div>
+              <div class="progress-track big"><div class="progress-fill" id="learnProgressFill"></div></div>
+            </div>
+
+            <div class="learn-controls">
+              <div class="mode-switch" id="learnModeSwitch">
+                <button type="button" class="mode-btn is-active" data-mode="practice">Practice Mode</button>
+                <button type="button" class="mode-btn" data-mode="learn">Learning Mode</button>
+              </div>
+              <div class="field-inline">
+                <label for="learnTopicSelect">Topic</label>
+                <select id="learnTopicSelect"></select>
+              </div>
+              <div class="field-inline">
+                <label for="learnDifficulty">Difficulty</label>
+                <select id="learnDifficulty">
+                  <option value="all">All levels</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="learnMount"></div>
+          </div>
+
+          <div class="card pad">
+            <h3>How this section works</h3>
+            <ul class="bullet-list">
+              <li><strong>Learning Mode</strong> shows every question with its correct answer and a plain-English explanation &mdash; no test required.</li>
+              <li><strong>Practice Mode</strong> asks one question at a time, checks your answer instantly and lets you move with Next / Previous.</li>
+              <li>Use the Difficulty filter to focus on Easy, Medium or Hard questions within any topic.</li>
+              <li>Your best score and attempt count are saved per topic in Local Storage and shown on the Learning Dashboard.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section class="view" id="view-about">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">About Project</h2>
+              <p class="module-desc">DSA Visualizer &mdash; an interactive Data Structures and Algorithms visualization system.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card pad">
+              <h3>Project Details</h3>
+              <div class="table-wrap">
+                <table class="data-table no-stripes">
+                  <tbody>
+                    <tr><th>Project Name</th><td>DSA Visualizer</td></tr>
+                    <tr><th>Student Name</th><td>Nitesh Yadav</td></tr>
+                    <tr><th>Roll Number</th><td>11232688</td></tr>
+                    <tr><th>Department</th><td>Computer Science &amp; Engineering</td></tr>
+                    <tr><th>College</th><td>M. M. Engineering College, Mullana, Ambala, Haryana</td></tr>
+                    <tr><th>Training Organization</th><td>Hitbullseye</td></tr>
+                    <tr><th>Project Type</th><td>Industrial Training / Internship Project</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card pad">
+              <h3>Technology Stack</h3>
+              <ul class="bullet-list">
+                <li><strong>HTML5</strong> &mdash; semantic structure of every page section.</li>
+                <li><strong>CSS3</strong> &mdash; responsive layout, gradients, smooth transitions and dark theme.</li>
+                <li><strong>JavaScript (ES6)</strong> &mdash; all algorithm implementations and animation engine.</li>
+                <li><strong>CSS animations &amp; SVG</strong> &mdash; bar, stack, queue, linked list and tree rendering.</li>
+                <li><strong>Local Storage</strong> &mdash; saves theme, visited modules, quiz scores and contact messages.</li>
+              </ul>
+              <h4 class="mini-heading">Project objective</h4>
+              <p class="algo-description">
+                Help students visualise how algorithms actually work instead of memorising code. Each module
+                combines an interactive visualization, beginner-friendly explanation, pseudocode, complexity
+                analysis and a self-assessment quiz.
+              </p>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <h3>Module checklist</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Module</th><th>Features implemented</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Sorting</td><td>6 algorithms, play/pause/step/reset, speed control, comparisons &amp; swaps counter</td></tr>
+                  <tr><td>2</td><td>Searching</td><td>Linear &amp; Binary search with step log, index result, comparisons counter</td></tr>
+                  <tr><td>3</td><td>Stack</td><td>Push, Pop, Peek, Display, Clear with LIFO animation</td></tr>
+                  <tr><td>4</td><td>Queue</td><td>Enqueue, Dequeue, Front, Rear, Clear with FIFO animation</td></tr>
+                  <tr><td>5</td><td>Linked List</td><td>Insert at beginning/end, delete, search, animated node links</td></tr>
+                  <tr><td>6</td><td>Binary Tree</td><td>Insert, search, inorder/preorder/postorder traversal on SVG tree</td></tr>
+                  <tr><td>7</td><td>Complexity</td><td>Big O classes, growth chart, algorithm &amp; structure comparison tables</td></tr>
+                  <tr><td>8</td><td>Quizzes</td><td>Per-module MCQ quizzes with scoring and feedback</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section class="view" id="view-contact">
+          <div class="card pad module-head">
+            <div>
+              <h2 class="module-title">Contact &amp; Feedback</h2>
+              <p class="module-desc">
+                Send feedback about the project. Messages are validated and stored locally in your browser
+                (Local Storage), so no server is required.
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card pad">
+              <h3>Send a message</h3>
+              <form id="contactForm" novalidate>
+                <label class="field">
+                  <span>Full name *</span>
+                  <input type="text" id="contactName" placeholder="Your name" maxlength="60" />
+                  <small class="error-text" data-error-for="contactName"></small>
+                </label>
+                <label class="field">
+                  <span>Email address *</span>
+                  <input type="email" id="contactEmail" placeholder="you@example.com" maxlength="80" />
+                  <small class="error-text" data-error-for="contactEmail"></small>
+                </label>
+                <label class="field">
+                  <span>Subject *</span>
+                  <input type="text" id="contactSubject" placeholder="Feedback about Sorting module" maxlength="90" />
+                  <small class="error-text" data-error-for="contactSubject"></small>
+                </label>
+                <label class="field">
+                  <span>Message * (minimum 10 characters)</span>
+                  <textarea id="contactMessage" rows="5" placeholder="Write your message here..."></textarea>
+                  <small class="error-text" data-error-for="contactMessage"></small>
+                </label>
+                <div class="action-row">
+                  <button class="btn btn-primary" type="submit">Send Message</button>
+                  <button class="btn btn-outline" type="reset" id="contactResetBtn">Clear Form</button>
+                </div>
+                <p class="step-text" id="contactFeedback"></p>
+              </form>
+            </div>
+            <div class="card pad">
+              <div class="panel-head">
+                <h3>Student details</h3>
+                <button class="btn btn-danger btn-sm" id="contactClearBtn">Clear Saved Messages</button>
+              </div>
+              <ul class="bullet-list">
+                <li>Name: <strong>Nitesh Yadav</strong></li>
+                <li>Roll Number: <strong>11232688</strong></li>
+                <li>Department: <strong>Computer Science &amp; Engineering</strong></li>
+                <li>College: <strong>M. M. Engineering College, Mullana, Ambala, Haryana</strong></li>
+                <li>Training Organization: <strong>Hitbullseye</strong></li>
+              </ul>
+              <h4 class="mini-heading">Saved messages (<span id="contactCount">0</span>)</h4>
+              <div class="message-list" id="contactSaved">
+                <p class="empty-note">No messages saved yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <strong>DSA Visualizer</strong> &middot; Nitesh Yadav (11232688) &middot; M. M. Engineering College,
+          Mullana &middot; Industrial Training Project at Hitbullseye
+        </p>
+        <p class="footer-sub">Built with HTML5, CSS3 and vanilla JavaScript. No external API required.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- ================= SCRIPTS (order matters: core first) ================= -->
+  <script src="js/main.js"></script>
+  <script src="js/sorting.js"></script>
+  <script src="js/searching.js"></script>
+  <script src="js/stack.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/linkedlist.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>
